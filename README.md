@@ -39,21 +39,25 @@ To enable it, create a free account at [dashboard.exa.ai](https://dashboard.exa.
 ```bash
 git clone https://github.com/kangaroofist57/claude-code-local-llm.git
 cd claude-code-local-llm
+```
+
+**Linux / macOS:**
+```bash
 bash install.sh        # first run creates a config file
-```
-
-Edit `config` with your LLM server URL, model name, and optionally an [Exa API key](#web-search-with-exa):
-
-```bash
-nano config            # or any editor
+nano config            # edit with your LLM settings
 bash install.sh        # deploy your settings
+claude-llm             # run it
 ```
 
-Then just run:
-
-```bash
-claude-llm
+**Windows (PowerShell):**
+```powershell
+powershell -File install.ps1      # first run creates a config file
+notepad config                    # edit with your LLM settings
+powershell -File install.ps1      # deploy your settings
+claude-llm                        # run it
 ```
+
+Edit `config` with your LLM server URL, model name, and optionally an [Exa API key](#web-search-with-exa). Run the installer again anytime you change it.
 
 ## Requirements
 
@@ -122,7 +126,11 @@ nano config            # change anything
 bash install.sh        # deploy changes
 ```
 
-The installer copies your config and the `claude-llm` script to `~/.config/claude-llm/` and `~/.local/bin/`. Changes take effect on the next `claude-llm` launch.
+**Linux / macOS:** The installer copies your config and the `claude-llm` script to `~/.config/claude-llm/` and `~/.local/bin/`.
+
+**Windows:** The installer copies your config, script, and a `claude-llm.cmd` wrapper to `%USERPROFILE%\.config\claude-llm\` and optionally adds it to your PATH.
+
+Changes take effect on the next `claude-llm` launch.
 
 ## Updating
 
@@ -137,8 +145,9 @@ Your `config` is gitignored — `git pull` won't touch it. The installer deploys
 ## Uninstalling
 
 ```bash
-bash uninstall.sh
+bash uninstall.sh                        # Linux / macOS
+powershell -File uninstall.ps1           # Windows
 ```
 
-Removes the `claude-llm` script and optionally deletes your config at `~/.config/claude-llm/`. Your regular Claude Code installation is not affected.
+Removes the `claude-llm` script and optionally deletes your deployed config. Your regular Claude Code installation is not affected.
 
