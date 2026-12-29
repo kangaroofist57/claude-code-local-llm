@@ -1,0 +1,41 @@
+#!/bin/bash
+# Claude Code wrapper for local LLMs.
+# Reads config from ~/.config/claude-llm/config
+
+CONFIG_DIR="${HOME}/.config/claude-llm"
+CONFIG_FILE="${CONFIG_DIR}/config"
+EXA_CONFIG="${CONFIG_DIR}/exa.json"
+
+if [[ ! -f "$CONFIG_FILE" ]]; then
+    echo "Error: No config found at ${CONFIG_FILE}"
+    echo "Run install.sh first, or copy config.example to ${CONFIG_FILE}"
+    exit 1
+fi
+
+source "$CONFIG_FILE"
+
+export ANTHROPIC_BASE_URL="${LLM_BASE_URL}"
+export ANTHROPIC_AUTH_TOKEN=local
+export ANTHROPIC_MODEL="${LLM_MODEL}"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="${LLM_MODEL}"
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS="${LLM_CONTEXT_TOKENS}"
+export CLAUDE_CODE_MAX_OUTPUT_TOKENS="${LLM_MAX_OUTPUT_TOKENS}"
+export CLAUDE_CODE_ATTRIBUTION_HEADER=0
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export API_TIMEOUT_MS="${API_TIMEOUT_MS}"
+export API_FORCE_IDLE_TIMEOUT=0
+export CLAUDE_STREAM_IDLE_TIMEOUT_MS="${STREAM_IDLE_TIMEOUT_MS}"
+export CLAUDE_BYTE_STREAM_IDLE_TIMEOUT_MS="${STREAM_IDLE_TIMEOUT_MS}"
+export CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1
+export CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0
+export CLAUDE_CODE_UPFRONT_TOOLS=Monitor,SendMessage,TaskStop
+
+MCP_ARGS=()
+if [[ -f "$EXA_CONFIG" ]]; then
+    MCP_ARGS+=(--mcp-config "$EXA_CONFIG")
+fi
+
+exec claude \
+    --disallowed-tools WebSearch,WebFetch \
+    "${MCP_ARGS[@]}" \
+    "$@"

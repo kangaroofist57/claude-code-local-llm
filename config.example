@@ -1,0 +1,25 @@
+# Claude Code Local LLM Configuration
+# Edit this file, then run: bash install.sh
+
+# Your LLM server endpoint (llama.cpp, vLLM, Ollama, etc.)
+LLM_BASE_URL=http://localhost:8080
+
+# Model name as your server reports it
+LLM_MODEL=my-model
+
+# Context window size (check your model's max)
+LLM_CONTEXT_TOKENS=131072
+
+# Max output tokens per response
+LLM_MAX_OUTPUT_TOKENS=16384
+
+# API timeout in ms (increase for slow models or large prompts)
+API_TIMEOUT_MS=3600000
+
+# Stream idle timeout in ms (how long to wait with no data before dropping)
+# Set high for models that take a while to process large prompts
+STREAM_IDLE_TIMEOUT_MS=1800000
+
+# Exa API key for web search (optional)
+# Leave as-is for anonymous rate limit, or get a free key at https://dashboard.exa.ai
+EXA_API_KEY=
