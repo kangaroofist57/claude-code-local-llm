@@ -51,13 +51,15 @@ claude-llm             # run it
 
 **Windows (PowerShell):**
 ```powershell
-powershell -File install.ps1      # first run creates a config file
-notepad config                    # edit with your LLM settings
-powershell -File install.ps1      # deploy your settings
-claude-llm                        # run it
+powershell -ExecutionPolicy Bypass -File install.ps1    # first run creates a config file
+notepad config                                          # edit with your LLM settings
+powershell -ExecutionPolicy Bypass -File install.ps1    # deploy your settings
+claude-llm                                              # run it
 ```
 
 Edit `config` with your LLM server URL, model name, and optionally an [Exa API key](#web-search-with-exa). Run the installer again anytime you change it.
+
+> **Windows note:** The installer adds `claude-llm` to your user PATH. You must **restart your system** (or sign out and back in) for the PATH change to take effect in all terminals. Until then, run it with the full path: `%USERPROFILE%\.config\claude-llm\claude-llm.cmd`. In PowerShell, use `claude-llm.cmd` (with the extension).
 
 ## Requirements
 
@@ -128,7 +130,12 @@ bash install.sh        # deploy changes
 
 **Linux / macOS:** The installer copies your config and the `claude-llm` script to `~/.config/claude-llm/` and `~/.local/bin/`.
 
-**Windows:** The installer copies your config, script, and a `claude-llm.cmd` wrapper to `%USERPROFILE%\.config\claude-llm\` and optionally adds it to your PATH.
+**Windows:** The installer copies your config, script, and a `claude-llm.cmd` wrapper to `%USERPROFILE%\.config\claude-llm\` and optionally adds it to your PATH. To apply changes:
+
+```powershell
+notepad config                                          # edit config in the repo
+powershell -ExecutionPolicy Bypass -File install.ps1    # redeploy
+```
 
 Changes take effect on the next `claude-llm` launch.
 
