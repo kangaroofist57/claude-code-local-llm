@@ -36,6 +36,6 @@ if [[ -f "$EXA_CONFIG" ]]; then
 fi
 
 exec claude \
-    --disallowed-tools WebSearch,WebFetch \
+    --disallowed-tools WebSearch,WebFetch,Workflow,ToolSearch \
     "${MCP_ARGS[@]}" \
     "$@"

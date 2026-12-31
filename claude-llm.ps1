@@ -39,4 +39,4 @@ if (Test-Path $ExaConfig) {
     $McpArgs += "--mcp-config", $ExaConfig
 }
 
-& claude --disallowed-tools WebSearch,WebFetch @McpArgs @args
+& claude --disallowed-tools WebSearch,WebFetch,Workflow,ToolSearch @McpArgs @args
